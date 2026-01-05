@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CampusFind - Login</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#36e27b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                        "surface-dark": "#1c2620",
+                        "border-dark": "#3d5245",
+                        "text-secondary": "#9eb7a8"
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-background-dark">
+<!-- Navigation (Simplified for Login) -->
+<nav class="absolute top-0 left-0 w-full z-20 px-6 py-6 lg:px-12 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-full flex items-center justify-center text-background-dark shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-white mix-blend-difference">CampusFind</span>
+</div>
+<a class="hidden sm:flex items-center gap-2 text-sm font-bold text-white/80 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm border border-white/10" href="#">
+<span>Back to Home</span>
+<span class="material-symbols-outlined text-lg">arrow_right_alt</span>
+</a>
+</nav>
+<!-- Main Layout Grid -->
+<div class="flex-1 flex flex-col lg:flex-row min-h-screen">
+<!-- Left Column: Login Form -->
+<div class="flex-1 flex flex-col justify-center items-center px-6 py-24 lg:px-16 xl:px-24 relative z-0 bg-background-light dark:bg-background-dark">
+<div class="w-full max-w-[440px] flex flex-col gap-8">
+<!-- Headings -->
+<div class="flex flex-col gap-3">
+<h1 class="text-4xl md:text-5xl font-black tracking-[-0.033em] text-slate-900 dark:text-white leading-tight">
+                        Welcome <br/> Back!
+                    </h1>
+<p class="text-slate-500 dark:text-text-secondary text-base leading-normal max-w-sm">
+                        Log in to report or find lost items on campus. Join our community to ensure every item finds its way home.
+                    </p>
+</div>
+<!-- Form Container -->
+<form action="#" class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Email Input -->
+<div class="flex flex-col gap-2 group">
+<label class="text-sm font-bold text-slate-700 dark:text-white pl-1">University Email</label>
+<div class="relative flex items-center w-full">
+<input class="w-full h-16 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl px-5 pl-12 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-text-secondary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all text-base font-normal" placeholder="student@university.edu" type="email"/>
+<span class="material-symbols-outlined absolute left-4 text-slate-400 dark:text-text-secondary group-focus-within:text-primary transition-colors">alternate_email</span>
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-2 group">
+<div class="flex justify-between items-center pl-1 pr-1">
+<label class="text-sm font-bold text-slate-700 dark:text-white">Password</label>
+</div>
+<div class="relative flex items-center w-full">
+<input class="w-full h-16 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl px-5 pl-12 pr-12 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-text-secondary focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all text-base font-normal" placeholder="Enter your password" type="password"/>
+<span class="material-symbols-outlined absolute left-4 text-slate-400 dark:text-text-secondary group-focus-within:text-primary transition-colors">lock</span>
+<button class="absolute right-4 p-1 rounded-full hover:bg-white/5 text-slate-400 dark:text-text-secondary hover:text-slate-600 dark:hover:text-white transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<div class="flex justify-end">
+<a class="text-sm font-bold text-slate-500 hover:text-primary dark:text-text-secondary dark:hover:text-primary transition-colors flex items-center gap-1 group/link" href="#">
+                                Forgot Password?
+                                <span class="material-symbols-outlined text-base transition-transform group-hover/link:translate-x-0.5">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-4 mt-2">
+<button class="h-14 w-full bg-primary hover:bg-[#2fd46f] text-background-dark text-base font-bold tracking-wide rounded-full transition-all transform active:scale-[0.98] shadow-[0_8px_20px_-6px_rgba(54,226,123,0.4)] flex items-center justify-center gap-2" type="submit">
+<span>Login</span>
+</button>
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-slate-200 dark:border-border-dark"></div>
+<span class="flex-shrink mx-4 text-slate-400 dark:text-border-dark text-xs uppercase font-bold tracking-widest">Or</span>
+<div class="flex-grow border-t border-slate-200 dark:border-border-dark"></div>
+</div>
+<button class="h-14 w-full bg-transparent border border-slate-300 dark:border-border-dark hover:border-slate-400 dark:hover:border-text-secondary text-slate-700 dark:text-white text-sm font-bold rounded-full transition-colors flex items-center justify-center gap-2" type="button">
+<span>Create an Account</span>
+</button>
+</div>
+</form>
+<!-- Social Proof -->
+<div class="mt-4 flex items-center gap-4 p-4 rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark/50">
+<div class="flex -space-x-2 overflow-hidden">
+<div class="inline-block size-8 rounded-full ring-2 ring-white dark:ring-surface-dark bg-cover bg-center" data-alt="Student profile 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAD0ZfAAS5knRvsusjuh0cLbAosIwuEuFkjecxPf6Ay_21MQminSss7__NaiNi8FsIGTnHdghOtsUDkg7jTGvSbzT7choN7lWMjOe7AKW4nQXLJHa8us7ogNKCFmW2DeWzJNEiFgdFxW3PECuwBVdl2x05xINVFaAeZfN5WDnIGR4LFJBscYlD-HVekwCO4Q8TiLSJIXM5YJ4b1yt858Lipg_WLBWleUJy2QZjHRI-kb9INC5MVL3vIPRUNhxa0gZJy3zlHhjAi9gkm')"></div>
+<div class="inline-block size-8 rounded-full ring-2 ring-white dark:ring-surface-dark bg-cover bg-center" data-alt="Student profile 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5siLx7TaqUsxcPGQa7VYgJLtrkuMC1HiuUzHWK_p3OI7WBqPENB4Xph-Ts3QFH83TudZfPJprbpmluTG0INx7eo7i9CnfNhjsB_RoJ2MQ--kQ9t6q_yEW0yLKONaXPADpNC7cZLoP7IMgoRZgL-SMktIJYdrnhjlzIMlf_7VMvRL-1C6fgfxLnjGI3lLmLlVEgNcxZGq9w5e7YgMCr2XyS9uo034jrp2GbKJju1pE5VwvJyKZ7Puv4IzLEtdop3hXfJU-54yKkdsf')"></div>
+<div class="inline-block size-8 rounded-full ring-2 ring-white dark:ring-surface-dark bg-cover bg-center" data-alt="Student profile 3" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9-2CyyiqkwdSJp9OnRdvsmbkcP9e9BTg7d_Bx-estUMX1xMqwfOYOv8uL2I3-rFxn9dkxjSy2tC_zOD6esw66_5C7PEIZbNbYLJZuC0cqvmDPO7uW_e_YW89ujstcB2uXONbCgw3Vp7dhh96eJAu9qV2mqma3ieupecw54H7ymm0zobcSM9kuzpSEcl16DQXablGQGi8N-_Gm2WxjDLD7NjU7r8TNFMC1-9g_OlTgM2hcOXvHP07s6RYUsKkWh0HTrjpYWkZ4F2yw')"></div>
+</div>
+<div>
+<p class="text-xs text-slate-500 dark:text-text-secondary">Join <span class="text-slate-900 dark:text-white font-bold">4,000+ students</span> using CampusFind.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Hero Visual -->
+<div class="hidden lg:flex lg:w-1/2 xl:w-[55%] relative bg-[#0e1411] items-center justify-center p-8 overflow-hidden">
+<!-- Decorative Background Pattern -->
+<div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(#3d5245 1px, transparent 1px); background-size: 32px 32px;">
+</div>
+<!-- Main Visual Container -->
+<div class="relative w-full max-w-xl aspect-[4/5] max-h-[800px] flex flex-col">
+<!-- Glowing Aura -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Main Card -->
+<div class="relative flex-1 rounded-lg overflow-hidden border border-white/10 shadow-2xl group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="Modern university library with students studying" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEMcnsiPKpMk8pY0svKGIYe7nPgxHu_2VjQP7LMt2mwrVlTe4OF7Z4VLErIIHsKed84BcZTxTbjUIIizrwod8DwfT70jCPRiTgm3EZY692HuESITup5yp6ykB5mfOmAfXm4KaYhW5pQUV0a0viQrF3ulaJjU36v6o2aVcds0H1S8N0EvsMoJKAI6DogQJyW3_lwpTm20koY3oav3fwvMmZq23ctImqkOE_dYXMbV83r8MCp4zPtxuQv6WXeZENNKusMf1YlFHWQdDG');">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/20 to-transparent"></div>
+<!-- Overlay Content -->
+<div class="absolute bottom-0 left-0 w-full p-8 md:p-12">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 backdrop-blur-md mb-4">
+<span class="block size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-bold text-primary tracking-wide uppercase">Live Updates</span>
+</div>
+<h2 class="text-3xl font-bold text-white mb-2">Lost something today?</h2>
+<p class="text-white/70 text-base leading-relaxed max-w-md">
+                              Our smart matching system connects found items with their owners instantly. 
+                          </p>
+</div>
+</div>
+<!-- Floating Feature Card 1 -->
+<div class="absolute top-[15%] -right-6 bg-[#1a251f]/90 backdrop-blur-md border border-white/10 p-4 rounded-xl shadow-xl flex items-center gap-4 animate-[bounce_4s_infinite]">
+<div class="size-12 rounded-full bg-[#29382f] flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">backpack</span>
+</div>
+<div class="pr-2">
+<p class="text-white font-bold text-sm">Black Backpack</p>
+<p class="text-text-secondary text-xs">Found at Library</p>
+</div>
+</div>
+<!-- Floating Feature Card 2 -->
+<div class="absolute bottom-[25%] -left-8 bg-[#1a251f]/90 backdrop-blur-md border border-white/10 p-4 rounded-xl shadow-xl flex items-center gap-4 animate-[bounce_5s_infinite]">
+<div class="size-12 rounded-full bg-[#29382f] flex items-center justify-center text-[#ffcd38]">
+<span class="material-symbols-outlined">key</span>
+</div>
+<div class="pr-2">
+<p class="text-white font-bold text-sm">Dorm Keys</p>
+<p class="text-text-secondary text-xs">Claimed just now</p>
+</div>
+</div>
+</div>
+<!-- Bottom Info -->
+<div class="absolute bottom-8 left-8 text-white/40 text-xs font-mono">
+                 © 2024 CampusFind System
+             </div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Lost Item - Campus Lost &amp; Found</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&amp;family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#36e27b",
+              "background-light": "#f6f8f7",
+              "background-dark": "#111714",
+              "surface-dark": "#1c2620",
+              "border-dark": "#3d5245",
+              "text-secondary": "#9eb7a8",
+            },
+            fontFamily: {
+              "display": ["Spline Sans", "Noto Sans", "sans-serif"],
+              "body": ["Spline Sans", "Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics in dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111714; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #29382f; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3d5245; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#29382f] bg-[#111714]/95 backdrop-blur px-6 py-4 md:px-10 lg:px-40">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">local_police</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Campus Lost &amp; Found</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 hidden md:flex">
+<div class="flex items-center gap-9">
+<a class="text-text-secondary hover:text-white transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-white text-sm font-medium leading-normal" href="#">Report Lost Item</a>
+<a class="text-text-secondary hover:text-white transition-colors text-sm font-medium leading-normal" href="#">My Claims</a>
+</div>
+<button class="flex items-center gap-2 cursor-pointer text-text-secondary hover:text-white transition-colors">
+<div class="bg-surface-dark rounded-full p-1 overflow-hidden h-8 w-8 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+</button>
+</div>
+<!-- Mobile Menu Icon -->
+<button class="md:hidden text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex justify-center py-10 px-4 md:px-10">
+<div class="w-full max-w-[800px] flex flex-col gap-8">
+<!-- Page Heading -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary mb-2 cursor-pointer hover:underline opacity-80 hover:opacity-100 transition-opacity w-fit">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="text-sm font-bold">Back to Dashboard</span>
+</div>
+<h1 class="text-white text-4xl md:text-5xl font-black leading-tight tracking-[-0.033em]">Report a Lost Item</h1>
+<p class="text-text-secondary text-lg font-normal leading-normal max-w-2xl">
+                        Please fill in the details below to help us locate your belonging. The more details you provide, the higher the chance of recovery.
+                    </p>
+</div>
+<!-- Form Card -->
+<form class="flex flex-col gap-6 bg-surface-dark/30 p-6 md:p-8 rounded-[2rem] border border-border-dark/50">
+<!-- Row 1: Title -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-base font-medium leading-normal">What did you lose?</label>
+<input class="w-full rounded-xl text-white placeholder:text-text-secondary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark h-14 px-4 text-base transition-all hover:border-primary/50" placeholder="e.g., Blue Hydroflask Water Bottle" type="text"/>
+</div>
+<!-- Row 2: Category & Date -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-white text-base font-medium leading-normal">Category</label>
+<div class="relative">
+<select class="w-full appearance-none rounded-xl text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark h-14 px-4 pr-10 text-base transition-all hover:border-primary/50 cursor-pointer">
+<option disabled="" selected="" value="">Select a category</option>
+<option value="electronics">Electronics</option>
+<option value="clothing">Clothing &amp; Accessories</option>
+<option value="id_cards">ID Cards &amp; Wallet</option>
+<option value="keys">Keys</option>
+<option value="books">Books &amp; Supplies</option>
+<option value="other">Other</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-text-secondary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-white text-base font-medium leading-normal">Date Lost</label>
+<div class="relative">
+<input class="w-full rounded-xl text-white placeholder:text-text-secondary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark h-14 px-4 text-base transition-all hover:border-primary/50 [color-scheme:dark]" type="date"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-text-secondary">
+<!-- Icon fallback for browsers that don't show calendar icon -->
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Location -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-base font-medium leading-normal">Location Last Seen</label>
+<div class="relative">
+<input class="w-full rounded-xl text-white placeholder:text-text-secondary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark h-14 px-4 pl-11 text-base transition-all hover:border-primary/50" placeholder="e.g., University Library, 2nd Floor" type="text"/>
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+</div>
+</div>
+<!-- Row 4: Description -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-base font-medium leading-normal">Description</label>
+<textarea class="w-full rounded-xl text-white placeholder:text-text-secondary focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-dark bg-surface-dark min-h-[120px] p-4 text-base resize-y transition-all hover:border-primary/50" placeholder="Provide any specific details that might help us identify your item (e.g., scratches, stickers, unique markings)..."></textarea>
+</div>
+<!-- Row 5: Photo Upload -->
+<div class="flex flex-col gap-2">
+<span class="text-white text-base font-medium leading-normal">Photo Evidence (Optional)</span>
+<label class="group flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-border-dark rounded-xl bg-surface-dark/50 hover:bg-surface-dark hover:border-primary transition-all cursor-pointer relative overflow-hidden">
+<div class="flex flex-col items-center justify-center pt-5 pb-6 text-text-secondary group-hover:text-primary transition-colors z-10">
+<span class="material-symbols-outlined text-4xl mb-3">cloud_upload</span>
+<p class="mb-1 text-sm"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+<p class="text-xs text-text-secondary/70">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+</div>
+<input class="hidden" type="file"/>
+</label>
+</div>
+<!-- Row 6: Actions -->
+<div class="flex flex-col-reverse md:flex-row items-center gap-4 pt-4 mt-2">
+<button class="w-full md:w-auto px-8 h-12 rounded-full border border-border-dark text-white font-bold text-sm hover:bg-surface-dark transition-colors" type="button">
+                            Cancel
+                        </button>
+<button class="w-full md:flex-1 h-12 rounded-full bg-primary text-background-dark font-bold text-sm hover:bg-[#2dc46b] transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(54,226,123,0.2)] hover:shadow-[0_0_25px_rgba(54,226,123,0.4)]" type="button">
+<span>Submit Report</span>
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Optional Footer area for spacing -->
+<div class="h-20"></div>
+</div>
+</body></html>

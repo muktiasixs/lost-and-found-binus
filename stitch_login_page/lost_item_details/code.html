@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lost Item Details</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#36e27b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                        "surface-dark": "#1c2e24", // Slightly lighter than background-dark for cards
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "2rem", 
+                        "xl": "3rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col">
+<!-- Header Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#29382f] dark:border-white/10 px-10 py-4 bg-background-dark/95 backdrop-blur sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-white hover:text-primary transition-colors cursor-pointer">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">token</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Campus Lost &amp; Found</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<a class="text-white text-sm font-medium leading-normal border-b-2 border-primary pb-0.5" href="#">Lost Items</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Found Items</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">My Claims</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden sm:block">
+<div class="flex w-full flex-1 items-stretch rounded-full h-full bg-[#29382f] group focus-within:ring-2 focus-within:ring-primary/50 transition-all">
+<div class="text-[#9eb7a8] flex border-none items-center justify-center pl-4 rounded-l-full border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-full text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-[#9eb7a8] px-4 pl-2 text-sm font-normal leading-normal" placeholder="Search items..." value=""/>
+</div>
+</label>
+<button class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-transparent hover:ring-primary transition-all" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtmPBmtlEZJrq3lm5WnVp-MuZ43pF1mS9hx9zzF2NYEIfjzJrVI3Y7y3vN4YNCcm4tqHa5Fz7v4bjLQ_9hTAmyzdf61Z_OI2BOf0rLx_Q4kOBn3WDodnwkHKkjw-mTlCCjpDdVawEEswjn5SJxiukGI5tBMcaR3NVPVh89SL4tp4ObYNaWQ5s0WQtu8igj6kx-EsjXF-p_3ZKimUlLnL9VYC6_CGQOx4ZcR74iJ9-topiBtRt4ijaF6aXdkEfbWQQbMf3GABG8bLqO");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-primary rounded-full border-2 border-background-dark"></div>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1200px] flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm">
+<a class="text-[#9eb7a8] hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Back to Search
+                </a>
+<span class="text-[#9eb7a8]/50 mx-2">|</span>
+<a class="text-[#9eb7a8] hover:text-white transition-colors" href="#">Home</a>
+<span class="text-[#9eb7a8]">/</span>
+<a class="text-[#9eb7a8] hover:text-white transition-colors" href="#">Lost Items</a>
+<span class="text-[#9eb7a8]">/</span>
+<span class="text-primary font-medium">Item #4921</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-2">
+<!-- Left Column: Image Gallery -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden group shadow-2xl shadow-black/50">
+<div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close up photo of a navy blue Jansport backpack with a Mario keychain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC1EdPPFbN1UpDVCKPm9MrS8zTtPvEWN7YMUE3KN1XYn-BraqmEBDFzC1l_bRHYO3QVi-Az6wj6L42vz8f3g8yNoKS_0MIU4t4zCjMHNGxmAPwfFlBKlHs0iJKi8JwQvXuWxBYhTdN-EYBo7epVyoiZm3qpzIx0F0us2DhKvk6cb7CfILDM07Dyr1MwMDEAdMO5Q6tcPZ4mfa4vw35ID1KBgXmfvb0s2cR2bzswsfG51116vhlDjewaqqXOY2Iv9HsJO6eneYQVHjh-");'></div>
+<div class="absolute top-4 left-4">
+<div class="flex h-8 items-center justify-center gap-x-2 rounded-full bg-primary/90 backdrop-blur-sm pl-3 pr-4 shadow-lg">
+<span class="material-symbols-outlined text-background-dark text-sm font-bold">check_circle</span>
+<p class="text-background-dark text-xs font-bold uppercase tracking-wide">Found - Awaiting Claim</p>
+</div>
+</div>
+</div>
+<!-- Thumbnails -->
+<div class="grid grid-cols-4 gap-4">
+<button class="aspect-square rounded-2xl overflow-hidden ring-2 ring-primary transition-all relative">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Thumbnail of the blue backpack front view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdKHHxrvmC0XkIdjw7VQ7KMsJJfi9qB3F2_GN5vuwbt-FcovtpH4NoJbEjpgUOZUTtxDvtfP5yWlwqnkOY1Nlo0FXyTpT9CLQD_Cm_AYKZsB9KwWFDiCMsp3AEMSfUC8-1-Vo1X7RovJWLE6p7INbPdGkxAjCoFLgXra2ue1CiamutkC8vtLkt0hUZiRWY-SkDfh0VWmc4TVvA-VGoCPk12Yc1Tu6Y9-s0fAHM7o7kDMNRaZj4DC-YoV-VgHdUPpwdr8_YoLT88uH7");'></div>
+</button>
+<button class="aspect-square rounded-2xl overflow-hidden opacity-60 hover:opacity-100 hover:ring-2 hover:ring-white/20 transition-all relative">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Thumbnail showing detail of the zipper and keychain" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMZSM9k8Tig0LovoUWbsm34zPMtSXTqIZt49CLEEUzxFHyyNZ4mO4idsUiLzQy5m-bQzFoKeWeng4KyQe8bkZJuIg8z74ura-YGckA-4G1gDK14P2AgjgkYfT3rk8EGxctnYPquZOvIV7wl5sQDQHb-Cw3oB1awYV9b0zavROsAvyGDAo1PA5785Tod1shW3FJOyX4BDRx3qBMqa9YWZEz0qgh8MjKEcIY6CqDh2rZqm6bIERbynDv44PJkjYfbOSKVxf__FkMKBQ0");'></div>
+</button>
+<button class="aspect-square rounded-2xl overflow-hidden opacity-60 hover:opacity-100 hover:ring-2 hover:ring-white/20 transition-all relative">
+<div class="absolute inset-0 bg-center bg-cover" data-alt="Thumbnail showing the back straps of the backpack" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXa4Q_x3tQLCSTkY03fG0DJdHX_33msFu8Q3jgBtqUHCqTqSrv7c86DPTqf44NBE1CE4ImZxn0rtwe1KKw887AcAmLMFZKBnkh9JMnmkDDIk2RasHkhACz_3kbO6PY-3kra106CfsdO6x1QmOPDpxiFL4UEXe4O8VSS4bMk3DH5xeb0wGUg9sVEXSD-_j6nK7euhqk4T6h1jSBNTG0NWVnnSpVhJDc_6OhmcdmXAlUmlkv1ZUVPvZhIwrMQkzPNpp_pzIe4eNbZzX2");'></div>
+</button>
+<button class="aspect-square rounded-2xl bg-surface-dark flex items-center justify-center text-white/50 hover:text-white hover:bg-surface-dark/80 transition-all">
+<span class="material-symbols-outlined text-3xl">videocam</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Details & Action -->
+<div class="lg:col-span-5 flex flex-col h-full">
+<div class="bg-surface-dark rounded-lg p-8 flex flex-col gap-6 shadow-xl border border-white/5 h-full relative overflow-hidden">
+<!-- Header -->
+<div>
+<h1 class="text-white text-3xl md:text-4xl font-bold leading-tight mb-2">Navy Blue Jansport Backpack</h1>
+<p class="text-[#9eb7a8] text-sm">Reported by <span class="text-white font-medium">Campus Security</span> • ID: #4921</p>
+</div>
+<hr class="border-white/10"/>
+<!-- Meta Data Grid -->
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-start gap-4 p-3 rounded-2xl bg-background-dark/50 border border-white/5">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="text-[#9eb7a8] text-xs uppercase font-bold tracking-wider mb-0.5">Location Found</p>
+<p class="text-white font-medium">Student Union, 2nd Floor</p>
+<p class="text-white/60 text-sm mt-0.5">Near the coffee shop tables</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-2xl bg-background-dark/50 border border-white/5">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined">event</span>
+</div>
+<div>
+<p class="text-[#9eb7a8] text-xs uppercase font-bold tracking-wider mb-0.5">Date Found</p>
+<p class="text-white font-medium">October 24, 2023</p>
+<p class="text-white/60 text-sm mt-0.5">Approx. 2:30 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-2xl bg-background-dark/50 border border-white/5">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined">category</span>
+</div>
+<div>
+<p class="text-[#9eb7a8] text-xs uppercase font-bold tracking-wider mb-0.5">Category</p>
+<p class="text-white font-medium">Bags &amp; Luggage</p>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="mt-2">
+<h3 class="text-white font-bold text-lg mb-2">Description</h3>
+<p class="text-[#9eb7a8] leading-relaxed">
+                                Standard navy blue backpack with black trim. There is a small Mario figure keychain attached to the front zipper. The left strap shows signs of light wear. Contains a few notebooks and a water bottle inside.
+                            </p>
+</div>
+<!-- Map Preview -->
+<div class="mt-2 rounded-2xl overflow-hidden h-32 relative w-full border border-white/10">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="Map view showing the location of the Student Union" data-location="University Campus Map" style='background-image: url("https://placeholder.pics/svg/300");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent flex items-end p-4">
+<div class="flex items-center gap-2 text-white text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-base">near_me</span> View on Campus Map
+                                </div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-auto pt-6 flex flex-col gap-3">
+<button class="w-full h-14 bg-primary hover:bg-[#2dc46b] text-background-dark text-lg font-bold rounded-full transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">back_hand</span>
+                                Claim This Item
+                            </button>
+<button class="w-full h-12 bg-transparent hover:bg-white/5 text-white/70 hover:text-white text-sm font-medium rounded-full transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+                                Report as Incorrect
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Similar Items Section -->
+<section class="mt-12 mb-12">
+<div class="flex items-center justify-between mb-6 px-2">
+<h3 class="text-white text-2xl font-bold">Similar Items Nearby</h3>
+<a class="text-primary text-sm font-medium hover:underline flex items-center gap-1" href="#">
+                        View all <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-dark rounded-xl p-3 hover:bg-white/5 transition-colors cursor-pointer group border border-transparent hover:border-white/10">
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="Black umbrella" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGMdNX4TWNJHagx7ErEeFsQ0AKfZuXnbUXsKec0HDLQ5yyT1B-dZROR2qRSDwypNX7cFAmMRLeEZKIcIJ1rvDgSR1KNQ8YqBEOo2_9rgha0oWWl82zQncdkkhGTDjWj9ipDKld-A2qzAt9fpleBMj2pe4dxxDRIbsqwNsMlkldq1zw_sjS860GWFRi4nrVSMQFvPuTpGEiFrYr2RGHPPYJA7gPV1JLHuiX2KIgW06m4dKr5sCTI66wPimyBeYR_ivyF3BzrPzygrKx");'>
+<div class="absolute top-2 right-2 bg-background-dark/80 text-white text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-sm">Found</div>
+</div>
+<h4 class="text-white font-medium truncate group-hover:text-primary transition-colors">Black Umbrella</h4>
+<p class="text-[#9eb7a8] text-xs mt-1">Found 2 days ago</p>
+<p class="text-white/40 text-xs mt-0.5">Library</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-dark rounded-xl p-3 hover:bg-white/5 transition-colors cursor-pointer group border border-transparent hover:border-white/10">
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="Silver water bottle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC18NsTHOKFn54tuVj2AkPNJGTzfEM-ZRizQwNNzQQXKkJVtaYDxf9WB456uOFY7kjNhBZDWpy8CM51enWaVv9v3T_GU8GLvJa8X-NHCXO-IgXHCEO79_4kYUqA84-jd_saZ2rUMpPh6T48Ts8rMOKP0hRVa64gpZXZTnOCQvDvAx0QKD-xh37BNKkqw0j3lFLkaOXnEF_ZRU-gbfRT-5RopDI5fdbJSqh5G5jHJuSFVzsA1H-nQqoqwbixfUoR3nKaugiRKgn5CIxb");'>
+<div class="absolute top-2 right-2 bg-background-dark/80 text-white text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-sm">Found</div>
+</div>
+<h4 class="text-white font-medium truncate group-hover:text-primary transition-colors">Hydroflask Silver</h4>
+<p class="text-[#9eb7a8] text-xs mt-1">Found yesterday</p>
+<p class="text-white/40 text-xs mt-0.5">Gym</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-dark rounded-xl p-3 hover:bg-white/5 transition-colors cursor-pointer group border border-transparent hover:border-white/10">
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="Red notebook" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA539TjBkzj-QJdnRPf6ZTVegBc_xY46pbneZz11-gtDdVBrYKVYyQ6WEkHZb4QOnynt2kSCIYFXpfwRjtOT3YcZTYoMlB8fM2jepboUlmEsms4sV4Ip1M-2RRlbwp6szRmjihHkEJ3pgNt58uZu0KLA3NY7QDHhk42KbWyPtuiQLWjKzV0YRvSSx_7hPD_7qpdxaMefR8yohaq107164hySV1iXi5OGDjiStiPU-yAfLDAGSJAA-10l0xgk051wQn5r7JIBO-4h2hD");'>
+<div class="absolute top-2 right-2 bg-background-dark/80 text-white text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-sm">Found</div>
+</div>
+<h4 class="text-white font-medium truncate group-hover:text-primary transition-colors">Red Moleskine</h4>
+<p class="text-[#9eb7a8] text-xs mt-1">Found 3 days ago</p>
+<p class="text-white/40 text-xs mt-0.5">Science Hall</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-dark rounded-xl p-3 hover:bg-white/5 transition-colors cursor-pointer group border border-transparent hover:border-white/10">
+<div class="aspect-square rounded-lg bg-cover bg-center mb-3 relative overflow-hidden" data-alt="Wireless headphones case" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWbsBN07jkMWWhvNHg0deJ3gfaYrLcBYHujKIB2-ZC7ybmK3i2GozOOGHX9U__0mxrkMOzBhUniQZZTXmQZn8PbjuNNoX3eDbTH_brcRArkdXREVAZl6ttnczK2SiEGQhMh4YEBGGRlvN9eEKD6jXVtvCXKg8T2JhRIAGvJMlCXhzH-dXktIzQjaztzP0X6oyE32VOJrgjOGvLYWi6KaTmLAJ7117z92dJVUEO2_ZNHNX1EPQDNiGV6WjOYTH3Hb00lh9fesGe92Xb");'>
+<div class="absolute top-2 right-2 bg-background-dark/80 text-white text-[10px] font-bold px-2 py-1 rounded-full backdrop-blur-sm">Found</div>
+</div>
+<h4 class="text-white font-medium truncate group-hover:text-primary transition-colors">Airpods Case</h4>
+<p class="text-[#9eb7a8] text-xs mt-1">Found today</p>
+<p class="text-white/40 text-xs mt-0.5">Cafeteria</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

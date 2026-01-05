@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Found Item - Campus Lost &amp; Found</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#36e27b",
+                        "primary-hover": "#2bc768",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                        "surface-dark": "#1c2620",
+                        "border-dark": "#29382f",
+                        "text-secondary": "#9eb7a8",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", 
+                        "lg": "1.5rem", 
+                        "xl": "2rem", 
+                        "2xl": "3rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(54, 226, 123, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+    width: 8px
+    }
+::-webkit-scrollbar-track {
+    background: #112117
+    }
+::-webkit-scrollbar-thumb {
+    background: #29382f;
+    border-radius: 4px
+    }
+.form-select {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB5jm84HKdSJg5PR5WHWtUHkqQBsr4ZlHwW1Qo7OrCRMCAqQFkJeJT1UxnyJx1uZKWzEhD-OFbVOy7smjtxYFdgqIf3U2kggKYyeXLA80bbuMzkuOlmhT-ckjK1TSc85nq7tTHD-SKZnzZQiTNKOlimfjCc47l1fOQl7WrEKxLx83rbMEaFZ_Gk-7LfrD7b2Kt8oYnuEvfBwryzZNDq3jfItotHLxH_u5V9QCYTi1wrIkkQNgE7dSUaWXIZt5RMAn6U52Rv8TmKPlJB);
+    background-position: right 1rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    -webkit-appearance: none;
+    appearance: none
+    }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-background-dark">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-white/5 dark:bg-[#111714]/80 border-b border-gray-200 dark:border-border-dark">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 text-primary">
+<span class="material-symbols-outlined !text-[32px]">manage_search</span>
+</div>
+<span class="text-lg font-bold tracking-tight">Campus Lost &amp; Found</span>
+</div>
+<!-- Nav Links -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Lost Items</a>
+<a class="text-sm font-medium text-white hover:text-primary transition-colors border-b-2 border-primary py-5" href="#">Found Items</a>
+<a class="text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">Claims</a>
+</nav>
+<!-- Profile Actions -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-border-dark"></div>
+<button class="flex items-center gap-3 pl-1 pr-2 py-1 rounded-full hover:bg-white/5 transition-colors group">
+<div class="size-8 rounded-full bg-cover bg-center border border-border-dark group-hover:border-primary transition-colors" data-alt="User profile picture showing a smiling student" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhSrC9PgeptOcaeOEU-IE4VOcEncU8qjevuVol1pVAoWqbWE2lfsxswNPvKfQjWT5PJuIpJx0eXlCACpiyOFkhz0kCYaXAbhk-u-jvmkQScuKZqCj8Na9FkPMVrYf5-b2zMG_dIT5c2FUX-Dw5NTHYUOloH5XP8b-sNpLc1QlYLtuKBvaEAL4TBHHIGA4VLHObodp1oRAZ2AYFQPJUsIiaSlIg5wbO2MfrgC2nQkFvT6HD0LvOxlVAWDRxeg7TyOOcR6Ml7PLo3qrr');"></div>
+<span class="text-sm font-medium hidden sm:block">Alex D.</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex justify-center py-8 px-4 sm:px-6">
+<div class="w-full max-w-3xl flex flex-col gap-8">
+<!-- Page Header -->
+<div class="flex flex-col gap-2 relative">
+<!-- Decorative blurred glow -->
+<div class="absolute -top-10 -left-10 w-32 h-32 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-2">
+<a class="flex items-center gap-1 text-sm font-medium text-text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined !text-[18px]">arrow_back</span>
+                        Back to Dashboard
+                    </a>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Report a Found Item</h1>
+<p class="text-text-secondary text-base md:text-lg max-w-2xl">
+                    Thank you for being a good citizen! Please fill out the details below to help us return the item to its owner.
+                </p>
+</div>
+<!-- Form Card -->
+<form class="bg-surface-dark border border-border-dark rounded-xl p-6 md:p-8 shadow-glow flex flex-col gap-8">
+<!-- Section: Basic Info -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Item Name -->
+<div class="flex flex-col gap-2 col-span-1 md:col-span-2">
+<label class="text-sm font-semibold text-white" for="item-name">Item Name</label>
+<input class="w-full h-12 px-4 bg-background-dark border border-border-dark rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-white placeholder-text-secondary outline-none transition-all" id="item-name" placeholder="e.g. Blue Hydro Flask, Calculus Textbook" type="text"/>
+</div>
+<!-- Category -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white" for="category">Category</label>
+<div class="relative">
+<select class="form-select w-full h-12 px-4 bg-background-dark border border-border-dark rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-white outline-none transition-all appearance-none cursor-pointer" id="category">
+<option disabled="" selected="" value="">Select a category</option>
+<option value="electronics">Electronics</option>
+<option value="clothing">Clothing</option>
+<option value="books">Books &amp; Stationery</option>
+<option value="keys">Keys &amp; ID Cards</option>
+<option value="other">Other</option>
+</select>
+</div>
+</div>
+<!-- Date Found -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white" for="date-found">Date Found</label>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-background-dark border border-border-dark rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-white placeholder-text-secondary outline-none transition-all [color-scheme:dark]" id="date-found" type="date"/>
+</div>
+</div>
+<!-- Location Found -->
+<div class="flex flex-col gap-2 col-span-1 md:col-span-2">
+<label class="text-sm font-semibold text-white" for="location">Where was it found?</label>
+<div class="relative group focus-within:text-primary text-text-secondary">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<input class="w-full h-12 pl-10 pr-4 bg-background-dark border border-border-dark rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-white placeholder-text-secondary outline-none transition-all" id="location" placeholder="e.g. University Library, Room 304, Cafeteria" type="text"/>
+<!-- Mini Map Preview Hint (Visual only) -->
+<div class="absolute inset-y-0 right-0 pr-1 flex items-center">
+<button class="p-2 text-xs font-medium text-primary hover:bg-primary/10 rounded transition-colors" type="button">
+                                    Pin on Map
+                                </button>
+</div>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2 col-span-1 md:col-span-2">
+<label class="text-sm font-semibold text-white" for="description">Description</label>
+<textarea class="w-full p-4 bg-background-dark border border-border-dark rounded-lg focus:border-primary focus:ring-1 focus:ring-primary text-white placeholder-text-secondary outline-none resize-none transition-all" id="description" placeholder="Provide any distinguishing features (scratches, stickers, brand names)..." rows="4"></textarea>
+</div>
+</div>
+<!-- Section: Photo Upload -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white">Upload Photo</label>
+<div class="border-2 border-dashed border-border-dark hover:border-primary/50 bg-background-dark/50 hover:bg-background-dark rounded-xl p-8 flex flex-col items-center justify-center gap-3 transition-all cursor-pointer group">
+<div class="size-12 rounded-full bg-surface-dark flex items-center justify-center text-text-secondary group-hover:text-primary group-hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined">add_a_photo</span>
+</div>
+<div class="text-center">
+<p class="text-white font-medium">Click to upload or drag and drop</p>
+<p class="text-text-secondary text-sm mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col-reverse sm:flex-row gap-4 pt-4 border-t border-border-dark mt-2">
+<button class="flex-1 sm:flex-none h-12 px-8 rounded-full border border-border-dark text-white font-medium hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-white/20" type="button">
+                        Cancel
+                    </button>
+<button class="flex-1 h-12 px-8 rounded-full bg-primary hover:bg-primary-hover text-background-dark font-bold tracking-wide transition-all transform active:scale-[0.98] shadow-[0_0_20px_rgba(54,226,123,0.3)] hover:shadow-[0_0_30px_rgba(54,226,123,0.5)] flex items-center justify-center gap-2" type="submit">
+<span>Submit Report</span>
+<span class="material-symbols-outlined !text-[20px]">send</span>
+</button>
+</div>
+</form>
+<!-- Bottom Disclaimer -->
+<div class="text-center px-4">
+<p class="text-xs text-text-secondary">
+                    By submitting this form, you confirm that the information provided is accurate. 
+                    <br class="hidden sm:block"/>
+                    False reports may result in disciplinary action under the Student Code of Conduct.
+                </p>
+</div>
+</div>
+</main>
+</body></html>
